@@ -14,15 +14,16 @@
 #include <QDBusMessage>
 #include <QDBusReply>
 #include <QStringList>
-#include <QThreadStorage>
 
 #include "devicesmodel.h"
 #include "logging.h"
 
 KWinWaylandBackend::KWinWaylandBackend(QObject *parent)
-    : QObject(parent)
+    : TouchpadBackend(parent)
     , m_devicesModel(new KWinDevices::DevicesModel(KWinDevices::DevicesModel::Kind::Pointers, {{QStringLiteral("touchpad"), true}}, this))
 {
+    setMode(TouchpadInputBackendMode::WaylandLibinput);
+
     connect(m_devicesModel, &QAbstractItemModel::rowsInserted, this, &KWinWaylandBackend::onDeviceRowsInserted);
     connect(m_devicesModel, &QAbstractItemModel::rowsAboutToBeRemoved, this, &KWinWaylandBackend::onDeviceRowsAboutToBeRemoved);
 
@@ -118,15 +119,6 @@ void KWinWaylandBackend::onDeviceRowsAboutToBeRemoved(const QModelIndex &parent,
         Q_EMIT deviceRemoved(index);
         Q_EMIT inputDevicesChanged();
     }
-}
-
-KWinWaylandBackend *KWinWaylandBackend::implementation()
-{
-    static QThreadStorage<std::shared_ptr<KWinWaylandBackend>> backend;
-    if (!backend.hasLocalData()) {
-        backend.setLocalData(std::shared_ptr<KWinWaylandBackend>(new KWinWaylandBackend()));
-    }
-    return backend.localData().get();
 }
 
 #include "moc_kwinwaylandbackend.cpp"

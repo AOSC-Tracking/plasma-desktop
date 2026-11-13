@@ -11,7 +11,6 @@
 #include <QDBusMessage>
 #include <QDBusReply>
 #include <QList>
-#include <QThreadStorage>
 
 #include "logging.h"
 

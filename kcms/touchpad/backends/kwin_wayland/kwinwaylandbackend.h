@@ -7,6 +7,7 @@
 #pragma once
 
 #include "kwinwaylandtouchpad.h"
+#include "touchpadbackend.h"
 
 #include <QList>
 
@@ -15,48 +16,32 @@ namespace KWinDevices
 class DevicesModel;
 }
 
-class KWinWaylandBackend : public QObject
+class KWinWaylandBackend : public TouchpadBackend
 {
     Q_OBJECT
-
-    Q_PROPERTY(QList<KWinWaylandTouchpad *> inputDevices READ inputDevices NOTIFY inputDevicesChanged FINAL)
 
 public:
     explicit KWinWaylandBackend(QObject *parent = nullptr);
     ~KWinWaylandBackend();
 
-    static KWinWaylandBackend *implementation();
+    bool save() override;
+    bool load() override;
+    bool defaults() override;
+    bool isSaveNeeded() const override;
 
-    bool save();
-    bool load();
-    bool defaults();
-    bool isSaveNeeded() const;
-
-    QString errorString() const
+    QString errorString() const override
     {
         return m_errorString;
     }
 
-    int deviceCount() const
+    int deviceCount() const override
     {
         return m_devices.count();
     }
-    QList<KWinWaylandTouchpad *> inputDevices() const
+    QList<KWinWaylandTouchpad *> inputDevices() const override
     {
         return m_devices;
     }
-
-Q_SIGNALS:
-    void needsSaveChanged();
-
-    void touchpadStateChanged();
-    void touchpadReset();
-    void keyboardActivityStarted();
-    void keyboardActivityFinished();
-
-    void inputDevicesChanged();
-    void deviceAdded(bool success);
-    void deviceRemoved(int index);
 
 private:
     void findTouchpads();
