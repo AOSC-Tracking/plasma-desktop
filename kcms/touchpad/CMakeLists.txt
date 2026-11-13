@@ -3,9 +3,10 @@ add_definitions(-DTRANSLATION_DOMAIN=\"kcm_touchpad\")
 
 add_subdirectory(icon)
 
-kcmutils_add_qml_kcm(kcm_touchpad)
+add_library(touchpad_common STATIC)
+set_property(TARGET touchpad_common PROPERTY POSITION_INDEPENDENT_CODE ON)
 
-ecm_qt_declare_logging_category(kcm_touchpad
+ecm_qt_declare_logging_category(touchpad_common
     HEADER
         logging.h
     IDENTIFIER
@@ -18,19 +19,31 @@ ecm_qt_declare_logging_category(kcm_touchpad
         kcm_touchpad
 )
 
-target_sources(kcm_touchpad PRIVATE kcm.cpp touchpadmoduledata.cpp kwinwaylandbackend.cpp kwinwaylandtouchpad.cpp)
+target_link_libraries(touchpad_common
+    PUBLIC
+    Qt::Core
+    KF6::XmlGui
+    PRIVATE
+    KF6::ConfigCore
+    KF6::WindowSystem
+    KF6::I18n
+)
+
+add_subdirectory(backends)
+
+kcmutils_add_qml_kcm(kcm_touchpad)
+target_sources(kcm_touchpad PRIVATE kcm.cpp touchpadmoduledata.cpp)
 
 target_link_libraries(kcm_touchpad
     PRIVATE
     Qt::Core
     Qt::Widgets
     Qt::Quick
-    Qt::DBus
     KF6::CoreAddons
     KF6::I18n
     KF6::KCMUtilsQuick
     KF6::WindowSystem
-    kwindevices
+    touchpad_common
 )
 
 install(FILES org.kde.touchpadshortcuts.desktop DESTINATION ${KDE_INSTALL_DATADIR}/kglobalaccel)
