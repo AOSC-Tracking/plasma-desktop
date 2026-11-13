@@ -6,7 +6,6 @@
 
 #pragma once
 
-#include "kwinwaylandtouchpad.h"
 #include "touchpadbackend.h"
 
 #include <QList>
@@ -38,7 +37,7 @@ public:
     {
         return m_devices.count();
     }
-    QList<KWinWaylandTouchpad *> inputDevices() const override
+    QList<LibinputCommon *> inputDevices() const override
     {
         return m_devices;
     }
@@ -50,7 +49,7 @@ private:
     void onDeviceRowsAboutToBeRemoved(const QModelIndex &parent, int first, int last);
 
     KWinDevices::DevicesModel *m_devicesModel;
-    QList<KWinWaylandTouchpad *> m_devices;
+    QList<LibinputCommon *> m_devices;
 
     QString m_errorString = QString();
 };

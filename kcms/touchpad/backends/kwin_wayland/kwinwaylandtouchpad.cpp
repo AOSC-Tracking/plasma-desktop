@@ -15,7 +15,7 @@
 #include "logging.h"
 
 KWinWaylandTouchpad::KWinWaylandTouchpad(const QString &dbusName)
-    : QObject()
+    : LibinputCommon()
     , m_dbusName(dbusName)
 {
 }
