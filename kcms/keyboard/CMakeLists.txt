@@ -14,6 +14,7 @@ set( kcm_keyboard_PART_SRCS
     flags.cpp
     tastenbrett.cpp
     layoutunit.cpp
+    x11_helper.cpp
     xkb_rules.cpp
     shortcuthelper.cpp
     xkboptionsmodel.cpp
@@ -62,6 +63,10 @@ target_link_libraries(kcm_keyboard_static
     KF6::WindowSystem
     KF6::XmlGui
     KF6::GuiAddons
+    XCB::XCB
+    XCB::XKB
+    X11::X11
+    X11::xkbfile
     PkgConfig::XKBREGISTRY
 )
 

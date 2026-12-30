@@ -15,6 +15,7 @@ class LayoutUnit
 public:
     static const int MAX_LABEL_LENGTH;
 
+    LayoutUnit() = default;
     explicit LayoutUnit(const QString &fullLayoutName);
     LayoutUnit(const QString &layout, const QString &variant)
         : m_layout(layout)
@@ -63,6 +64,10 @@ public:
     bool isEmpty() const
     {
         return m_layout.isEmpty();
+    }
+    bool isValid() const
+    {
+        return !isEmpty();
     }
     bool operator==(const LayoutUnit &layoutItem) const
     {
