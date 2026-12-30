@@ -29,7 +29,9 @@ if (KF6Baloo_FOUND)
 endif()
 add_subdirectory(solid_actions)
 
-add_subdirectory(mouse)
+if (BUILD_KCM_MOUSE_KWIN_WAYLAND OR BUILD_KCM_MOUSE_X11)
+    add_subdirectory(mouse)
+endif()
 
 add_subdirectory(touchpad)
 
